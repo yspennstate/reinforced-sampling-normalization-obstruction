@@ -1,0 +1,641 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1in}
+\raggedbottom
+\hypersetup{pdftitle={A normalization obstruction for size-biased reinforced sampling under strict condensation},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\ind}{\mathbf 1}
+
+\title[A normalization obstruction for reinforced sampling]{A normalization obstruction for size-biased
+reinforced sampling under strict condensation}
+\author{Yitzchak Shmalo}
+\date{1 December 2026}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{Primary 60F05; Secondary 60K35, 60J80}
+\keywords{reinforced sampling, preferential attachment with fitness, condensation, Pólya urn, fluctuations,
+normalization}
+
+\begin{document}
+\begin{abstract}
+For the reinforced sampling model in Open Problem~9 of Aletti et al., we construct, for every innovation
+probability, an admissible probability law in the strict condensation regime for which no deterministic positive
+multiplicative normalization of the sum centered at its limiting mean has a nondegenerate full-sequence weak limit.
+The construction can also make convergence slower than any prescribed sublinear scale along deterministic times. It
+uses convergence for finite laws and a coupling of two such processes up to a fixed time. We prove the finite-law convergence needed in the
+construction, an exact coupling formula, and a sharp bound on the finite-law limiting mean. The result concerns
+unrestricted laws; it does not give fluctuation limits under regularity assumptions or after additional additive
+centering.
+\end{abstract}
+\maketitle
+
+\section{Model, prior results, and scope}\label{sec:model}
+Fix $\beta\in(0,1)$ and write $q=1-\beta$. Let $X_0$ have law $\mu$, a probability law on $(0,1)$ called the
+\emph{innovation law}. Given $\mathcal F_n=\sigma(X_0,\ldots,X_n)$, the next observation has law
+\begin{equation}\label{eq:kernel}
+ \mathcal L(X_{n+1}\mid\mathcal F_n)
+ =\beta\mu+q\frac{\sum_{i=0}^n X_i\delta_{X_i}}{\sum_{i=0}^n X_i}.
+\end{equation}
+In words: with probability $\beta$ the next observation is a fresh draw from $\mu$ (an \emph{innovation}); with
+probability $q$ it copies one of the earlier observations, chosen with probability proportional to its value (a
+\emph{size-biased copy}). The values $X_i$ play the role of fitnesses: an observation with a large value is copied
+more often, and every copy is copied in turn. All laws ultimately constructed below are supported in $(0,1)$, have
+essential supremum one, and give no mass to one. Put
+\begin{equation}\label{eq:target}
+ T_n=\sum_{i=1}^n(X_i-\lambda^*),\qquad
+ \beta\int\frac{x}{\lambda^*-qx}\,\mu(dx)=1,
+\end{equation}
+where the root is sought in $[q,1]$, and $\lambda^*=q$ if there is no root. The sum excludes $X_0$; the
+reinforcement mechanism includes it.
+
+The known first-order theorem is due to Dereich, Mailler and M\"orters \cite[Theorem 2.1]{DMM}, with their second
+reproduction parameter set to $q$: almost surely $n^{-1}\sum_{i=1}^nX_i\to\lambda^*$. In strict condensation,
+meaning
+\begin{equation}\label{eq:cond}
+ B(\mu):=\beta\int\frac{\mu(dx)}{1-x}<1,
+\end{equation}
+their limiting empirical law is
+\begin{equation}\label{eq:prior}
+ \pi(dx)=\frac{\beta}{1-x}\mu(dx)+(1-B(\mu))\delta_1(dx),
+ \qquad\lambda^*=q.
+\end{equation}
+The atom $(1-B(\mu))\delta_1$ is the condensate: a positive fraction of the observations have values that approach
+the essential supremum one, although $\mu$ itself gives no mass to one. Under a regularly varying upper tail of index
+$\alpha>1$, their Theorem 2.4 also proves, for family sizes in the branching embedding,
+\[
+ \max_k Z_k(t)/N(t)\to0\quad\hbox{in probability}.
+\]
+These assertions do not specify an error scale for $T_n$. Aletti et al.\ \cite[Section 4.1, Open Problem 9]{Aletti}
+ask for its fluctuation law. Background on reinforced processes and urns is in the survey of Pemantle
+\cite{Pemantle}. Condensation in growth models with fitness goes back to Bianconi and Barab\'asi \cite{BB}; rigorous
+results for preferential attachment with fitness include those of Borgs, Chayes, Daskalakis and Roch \cite{BCDR}
+and, for an extensive form of condensation, of Freeman and Jordan \cite{FJ}. How a condensate emerges in time has been
+studied for Kingman's model of selection and mutation by Dereich and M\"orters \cite{DM} and for effective models of
+condensation by Betz, Dereich and M\"orters \cite{BDM}.
+
+There are relevant prior fluctuation theorems, which must be distinguished from that question. Janson, Mailler and
+Villemonais \cite{JMV} assume balance: $R_x^{(1)}(E)=1$ almost surely, their assumption (B). Their Theorem 2.14
+includes Gaussian fluctuations when the nonprincipal spectral bound is below $1/2$. For finite balanced urns, their
+Example 2.24, equation (2.45), gives the precise bound
+\[
+ n^{-1}\|u_n-n\nu\|=o(n^{-\delta})\quad\hbox{almost surely and in }L^2,
+ \qquad 0<\delta<\min\{1-\theta,1/2\},
+\]
+under its spectral assumptions; $\theta$ is the largest real part of a nonprincipal eigenvalue of the normalized
+replacement matrix. Their Remark 2.25 requires balance after applying the activity kernel in the weighted setting.
+For \eqref{eq:kernel}, the activity measure is $\sum X_i\delta_{X_i}$ and its added mass is the random newborn
+fitness, not a constant. Thus that transformation does not meet (B). This rules out a direct application, not every
+possible use of their methods.
+
+We are not aware of a fluctuation theorem for \eqref{eq:target} for the unrestricted class of laws $\mu$. The
+convergence for finite laws used below is part of classical urn theory (see \cite{Janson} for multitype urns and
+\cite{Benaim} for the stochastic approximation method); we include a proof of the precise statement we need. The
+obstruction proved here does not classify regular upper tails, the critical case $B(\mu)=1$, or the noncondensation
+case. The notation is collected in a table at the end of the paper.
+
+We prove (Theorem \ref{thm:main}) that for every $\beta\in(0,1)$ there is an admissible law in strict condensation
+for which $T_n/A_n$ has no nondegenerate weak limit for any deterministic $A_n>0$, and for which $|T_n|$ exceeds any
+prescribed sublinear scale along deterministic times. This answers in the negative the question whether a limit
+theorem with the centering $\lambda^*$ and a deterministic multiplicative normalization holds for every admissible
+law.
+
+\subsection*{The idea of the construction}
+Take an innovation law with a base atom $a$ and a sequence of atoms $b_1<b_2<\cdots$ increasing to one, with masses
+$p_1,p_2,\ldots$ that decrease very fast. If only the first $j$ upper atoms were present, the process would be a finite
+urn, and its empirical mean would converge to a number $\lambda_j$ strictly smaller than $q$; the gap $d_j=q-\lambda_j$
+is positive and tends to zero. Up to a time $n_j$, the process with the full law cannot be told apart from the
+process with the first $j$ atoms, except on an event of small probability, provided the later masses $p_k$, $k>j$, are
+chosen small enough after $n_j$ has been fixed. What makes this possible is a comparison that is linear in the
+horizon: if two innovation laws $\mu$ and $\nu$ are at total variation distance $t$, then (Lemma~\ref{lem:couple})
+\[
+ \TV\bigl(\hbox{law of }(X_0,\ldots,X_n)\hbox{ under }\mu,\ \hbox{law of }(X_0,\ldots,X_n)\hbox{ under }\nu\bigr)
+ \le(1+\beta n)\,t,
+\]
+however strongly the reinforcement amplifies the rare high fitnesses once they appear. Given a small error budget
+$\varepsilon_j$, taking the total mass of the atoms after the $j$th below $\varepsilon_j/(n_j+1)$ lets the two
+histories be coupled to agree up to time $n_j$ with probability at least $1-\varepsilon_j$. At time $n_j$ the empirical mean is therefore close to $\lambda_j$,
+and $T_{n_j}$ is close to $-n_jd_j$. Since the scales $n_jd_j$ can be made to grow as fast as we like along these
+times, and the ratio $T_{n_j}/(n_jd_j)$ is asymptotically deterministic, no single deterministic normalization can
+produce a nondegenerate limit.
+
+\section{Main result}\label{sec:main}
+\begin{theorem}\label{thm:main}
+For every $\beta\in(0,1)$ and every positive deterministic sequence $r_n=o(n)$, there is a countably supported
+probability law $\mu$ on $(0,1)$ with essential supremum one and $B(\mu)<1$, deterministic integers
+$n_j\uparrow\infty$, and deterministic numbers $d_j>0$ such that
+\begin{equation}\label{eq:det-subseq}
+ \frac{T_{n_j}}{n_jd_j}\to-1\quad\hbox{almost surely},
+ \qquad n_jd_j\ge 2j\max\{r_{n_j},1\}.
+\end{equation}
+In particular, almost surely for every sufficiently large $j$,
+\begin{equation}\label{eq:slow}
+ T_{n_j}/r_{n_j}\le-j.
+\end{equation}
+For this same law there is no deterministic sequence $A_n>0$ for which $T_n/A_n$ converges weakly to a nondegenerate
+probability law on $\mathbb R$.
+\end{theorem}
+
+The last assertion permits $A_n$ to depend on the constructed law and makes no assumption that it is a power,
+monotone, or divergent. It concerns multiplication alone with the centering in the question. It does not concern an
+expression of the form $(T_n-c_n)/A_n$ with a further deterministic centering $c_n$, a random normalization, or limits
+only along selected subsequences.
+
+\begin{corollary}\label{cor:powers}
+For each fixed $\beta\in(0,1)$ there is one admissible strict-condensation law for which, simultaneously for every
+$0\le\gamma<1$, along the same deterministic times $n_j$,
+\[
+ T_{n_j}/n_j^\gamma\to-\infty\quad\hbox{almost surely}.
+\]
+No sequence $r_n=o(n)$ can make $T_n/r_n$ tight for every admissible law.
+\end{corollary}
+\begin{proof}
+Use Theorem \ref{thm:main} with $r_n=n/\log(n+1)$. The inequality in \eqref{eq:slow} holds on one event of
+probability one, and $n^{1-\gamma}/\log(n+1)\to\infty$ for every $\gamma<1$. No uncountable intersection of
+probability-one events is needed. For the second assertion, apply \eqref{eq:slow} separately to any proposed positive
+$r_n=o(n)$.
+\end{proof}
+
+\section{Convergence for a finite innovation law}\label{sec:finite}
+\begin{lemma}\label{lem:finite}
+Let $\nu=\sum_{i=1}^k w_i\delta_{x_i}$, where $w_i>0$, $\sum_iw_i=1$, and the distinct $x_i$ belong to $(0,1)$. In
+the process with innovation law $\nu$, there is a unique number $\lambda>q\max_i x_i$ satisfying
+\begin{equation}\label{eq:finite-root}
+ \beta\sum_i\frac{w_ix_i}{\lambda-qx_i}=1.
+\end{equation}
+Almost surely $n^{-1}\sum_{i=1}^nX_i\to\lambda$. The limiting type frequencies are
+\begin{equation}\label{eq:freq}
+ z_i^*=\frac{\beta\lambda w_i}{\lambda-qx_i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The proof follows the stochastic approximation method \cite{Benaim}: the type frequencies move, on average, along a
+vector field for which an explicit concave potential increases, and they converge to its unique maximizer. In this
+proof $C$ and $C'$ denote constants that depend only on $\nu$ and $\beta$.
+
+Use $N$ for the number of observations including $X_0$, and let $Z_{N,i}$ be the proportion of observations equal
+to $x_i$. Write $s(z)=\sum_i x_iz_i$ for the mean value under the type frequencies $z$. The probability that the next
+type is $i$ is
+\[
+ P_i(z)=\beta w_i+q x_iz_i/s(z).
+\]
+Thus the conditional mean increment of $Z_N$ is $F(Z_N)/(N+1)$, where
+\begin{equation}\label{eq:F}
+ F_i(z)=\beta w_i+q x_iz_i/s(z)-z_i.
+\end{equation}
+The number of innovations of type $i$ among the first $N-1$ transitions is a sum of independent Bernoulli variables
+of mean $\beta w_i$. Consequently,
+\begin{equation}\label{eq:interior}
+ \liminf_{N\to\infty}Z_{N,i}\ge\beta w_i\quad\hbox{almost surely}.
+\end{equation}
+All coordinates are therefore eventually bounded away from zero.
+
+On the interior of the simplex define
+\[
+ G(z)=\beta\sum_iw_i\log z_i+q\log s(z),\qquad
+ g_i(z)=\partial_iG(z)=\beta w_i/z_i+q x_i/s(z).
+\]
+It follows directly that $\sum_i z_ig_i(z)=1$ and $F_i(z)=z_i(g_i(z)-1)$. In particular
+\begin{equation}\label{eq:lyap}
+ \nabla G(z)\cdot F(z)
+ =\sum_i z_i(g_i(z)-1)^2=:\Phi(z)\ge0.
+\end{equation}
+So $G$ increases along the mean dynamics, and $\Phi$ measures how fast. The Hessian of $G$ is strictly negative
+definite: for every nonzero $v\in\mathbb R^k$,
+\begin{equation}\label{eq:hess}
+ v^T\nabla^2G(z)v
+ =-\beta\sum_i\frac{w_iv_i^2}{z_i^2}
+  -\frac{q}{s(z)^2}\Big(\sum_i x_iv_i\Big)^2<0.
+\end{equation}
+Moreover $G$ tends to $-\infty$ at the boundary. Hence it has a unique maximizer $z^*$ in the interior. The
+constrained critical point equation is $g_i(z^*)=1$ for every $i$, since $\sum_i z_i^*g_i(z^*)=1$. These are also
+exactly the zeros of $\Phi$.
+
+We now apply this potential to the random sequence. By \eqref{eq:interior}, eventually $Z_N$ lies in the compact set
+$K=\{z:z_i\ge\beta w_i/2\text{ for all }i\}$. Choose a bounded smooth extension of $G$ from a neighborhood of $K$ to
+a neighborhood of the whole simplex, using a smooth truncation of each logarithm below $\beta w_i/4$. Since
+$s(z)\ge\min_i x_i>0$, this extension and its first two derivatives are bounded on the simplex. Taylor's formula and
+$\|Z_{N+1}-Z_N\|_1\le2/(N+1)$ give, after the almost surely finite time of permanent entry into $K$,
+\begin{equation}\label{eq:taylor}
+ G(Z_{N+1})-G(Z_N)
+ =\frac{\Phi(Z_N)}{N+1}+U_N+O((N+1)^{-2}),
+\end{equation}
+where, using the extension globally to define $U_N$, the variables $U_N$ are martingale differences with
+$\Ee(U_N^2\mid\mathcal F_{N-1})\le C/(N+1)^2$. Indeed the centered part is the scalar product of the extension's
+gradient with $(e_{X_N}-P(Z_N))/(N+1)$. The series of martingale differences converges almost surely, by square
+summability, and the error series converges absolutely. Since $G$ is bounded on $K$, \eqref{eq:taylor} implies
+\begin{equation}\label{eq:sumD}
+ \sum_N \Phi(Z_N)/(N+1)<\infty\quad\hbox{almost surely}.
+\end{equation}
+The function $\Phi$ is Lipschitz on $K$. Thus $|\Phi(Z_{N+1})-\Phi(Z_N)|\le C'/(N+1)$ eventually, and
+\eqref{eq:sumD} implies $\Phi(Z_N)\to0$. To see the last implication, an excursion from at least $\kappa>0$ down to
+$\kappa/2$ requires a harmonic time $\sum(N+1)^{-1}\ge\kappa/(2C')$; during that excursion the sum in
+\eqref{eq:sumD} grows by a fixed positive amount. Infinitely many disjoint excursions are impossible. Remaining above
+$\kappa/2$ forever is also impossible because the harmonic series diverges. Compactness and uniqueness of the zero
+of $\Phi$ now give $Z_N\to z^*$.
+
+Put $\lambda=s(z^*)$. The critical point equation gives $(\lambda-qx_i)z_i^*=\beta\lambda w_i$, so
+$\lambda>q\max_i x_i$ and \eqref{eq:freq} holds. Multiplying \eqref{eq:freq} by $x_i$ and summing yields
+\eqref{eq:finite-root}. The left side of \eqref{eq:finite-root} is strictly decreasing above its largest pole, tends
+to infinity at that pole and to zero at infinity. This also proves existence and uniqueness directly. Finally,
+removing the single bounded variable $X_0$ changes the empirical mean by $o(1)$.
+\end{proof}
+
+We write $\lambda(\nu)$ for the number $\lambda$ of Lemma \ref{lem:finite}. The next lemma says how far below $q$
+it lies when the law $\nu$ satisfies the condensation condition.
+
+\begin{lemma}[Sharp deficit bound]\label{lem:gap}
+Let $\nu$ be as in Lemma \ref{lem:finite}, put $b=\max_i x_i$, and suppose $B=B(\nu)<1$. Its limiting mean satisfies
+\begin{equation}\label{eq:gap}
+ qb<\lambda(\nu)\le q-(1-B)(1-b)<q.
+\end{equation}
+The upper bound is attained by every singleton law $\nu=\delta_b$ with $0<b<q$.
+\end{lemma}
+\begin{proof}
+Put $\eta=1-B$. Since $x_i>0$, $B>\beta$, so $0<\eta<q$. Set $u=q-\eta(1-b)>qb$. For $x\le b$,
+\[
+ u-qx=q(1-x)-\eta(1-b)\ge(q-\eta)(1-x).
+\]
+Consequently,
+\[
+ \beta\int\frac{x}{u-qx}\,\nu(dx)
+ \le\frac{\beta}{q-\eta}\int\frac{x}{1-x}\,\nu(dx)
+ =\frac{B-\beta}{q-\eta}=1.
+\]
+Monotonicity of the root equation gives \eqref{eq:gap}. For $\delta_b$, $\lambda=b$ and
+$q-(1-\beta/(1-b))(1-b)=b$.
+\end{proof}
+
+\section{Finite-horizon comparison}\label{sec:couple}
+Write $\mathsf P_{\mu,n}$ for the law of the history $(X_0,\ldots,X_n)$ when the innovation law is $\mu$, and
+$\TV$ for the total variation distance.
+
+\begin{lemma}\label{lem:couple}
+For any two innovation laws $\mu,\nu$ on positive fitnesses, put $t=\TV(\mu,\nu)=\sup_A|\mu(A)-\nu(A)|$. For
+$n\ge0$,
+\begin{equation}\label{eq:TV}
+ \TV(\mathsf P_{\mu,n},\mathsf P_{\nu,n})
+ \le1-(1-t)(1-\beta t)^n
+ \le(1+\beta n)t\le(n+1)t.
+\end{equation}
+If $\nu$ is finitely supported on a set $K$ containing $a$, and
+\[
+ \mu=\sum_{x\in K\setminus\{a\}}\nu\{x\}\delta_x
+       +(\nu\{a\}-t)\delta_a+\tau,
+ \quad\tau(K)=0,\quad\tau((0,\infty))=t\le\nu\{a\},
+\]
+then equality holds in the first bound in \eqref{eq:TV}.
+\end{lemma}
+\begin{proof}
+Couple the initial draws maximally, and use the same independent innovation indicators in both processes. At each
+innovation use independent maximal couplings of fresh draws; at each copy step, while the histories agree, use the
+same sampled index. Agreement is preserved unless the initial coupling or an innovation coupling fails. Their joint
+success probability is $(1-t)(1-\beta t)^n$. The next bound is the union bound, including $X_0$.
+
+For the displayed special case, a history leaves $K$ exactly when its initial draw or an innovation has a value
+outside $K$. Under $\mu$ this event has probability $1-(1-t)(1-\beta t)^n$; under $\nu$ it has probability zero. This
+gives the reverse inequality for total variation, hence equality.
+\end{proof}
+
+\section{Construction and proof of the theorem}\label{sec:proof}
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Define the deterministic constants
+\begin{equation}\label{eq:constants}
+ a=q/2,\qquad D=\frac{q}{1+\beta},\qquad
+ b_j=1-2^{-j},\qquad \varepsilon_j=2^{-j-3},\qquad
+ \delta_j=\frac D2(1-b_j)=D2^{-j-1}.
+\end{equation}
+Since $a<1/2\le b_j$, all atoms are distinct and strictly positive. Choose $p_j>0$ and $n_j$ recursively. After
+$n_1,\ldots,n_{j-1}$ have been chosen, let
+\begin{equation}\label{eq:p}
+ p_j=\min\left\{2^{-j-1},\
+       \frac{D}{2\beta}2^{-j}(1-b_j),\
+       \min_{1\le i<j}\frac{2^{-(j-i)}\varepsilon_i}{n_i+1}
+       \right\},
+\end{equation}
+where the last constraint is absent when $j=1$. Every term in this finite minimum is positive. The first term keeps
+the base mass large, the second keeps the law in strict condensation, and the third makes the later atoms invisible
+up to the times already chosen. Set
+\begin{equation}\label{eq:prefix}
+ \nu_j=\left(1-\sum_{k=1}^jp_k\right)\delta_a
+                +\sum_{k=1}^jp_k\delta_{b_k}.
+\end{equation}
+Its base mass is at least $1/2$, because $\sum_{k\ge1}2^{-k-1}=1/2$. Also $\beta/(1-a)=1-D$, so
+\begin{align}\label{eq:cap}
+ B(\nu_j)
+ &\le\frac{\beta}{1-a}
+       +\sum_{k=1}^j\frac{\beta p_k}{1-b_k}
+ \le 1-D+\frac D2\sum_{k=1}^j2^{-k}
+ \le1-D/2<1.
+\end{align}
+Let $\lambda_j=\lambda(\nu_j)$ and $d_j=q-\lambda_j$. Lemma \ref{lem:gap} yields the explicit bounds
+\begin{equation}\label{eq:d}
+ 0<\delta_j\le d_j<q(1-b_j)=q2^{-j}.
+\end{equation}
+
+By Lemma \ref{lem:finite}, for all sufficiently large deterministic $n$,
+\begin{equation}\label{eq:chooseprob}
+ \Pp_{\nu_j}\left(
+   \left|\frac1n\sum_{i=1}^nX_i-\lambda_j\right|
+        \le\frac{d_j}{j+1}\right)\ge1-\varepsilon_j.
+\end{equation}
+Choose one such integer $n_j$, larger than $2n_{j-1}$ (put $n_0=0$), with
+\begin{equation}\label{eq:choosen}
+ n_j\delta_j\ge2j\max\{r_{n_j},1\}.
+\end{equation}
+This is possible since $r_n/n\to0$ and $\delta_j>0$ is fixed when $n_j$ is selected. This completes one step of the
+recursion. In particular there is no dependence on a future time or future atom when choosing $n_j$.
+
+Define the final, fixed law
+\begin{equation}\label{eq:mu}
+ \mu=\left(1-\sum_{k\ge1}p_k\right)\delta_a
+                     +\sum_{k\ge1}p_k\delta_{b_k}.
+\end{equation}
+It is a probability law, its base mass is at least $1/2$, every $p_k$ is positive, and $b_k\uparrow1$. It therefore
+has the required essential supremum and no atom at one. The argument in \eqref{eq:cap}, now with the infinite sum,
+gives $B(\mu)\le1-D/2<1$. The equation specifying $\lambda^*$ has no root in $[q,1]$: its left side at $q$ is
+\[
+ \frac{\beta}{q}\int\frac{x}{1-x}\,\mu(dx)
+ =\frac{B(\mu)-\beta}{q}<1,
+\]
+and it is decreasing. Thus the centering for this law is exactly $\lambda^*=q$.
+
+For each fixed $i$, the future masses satisfy, by \eqref{eq:p},
+\begin{equation}\label{eq:tail}
+ t_i:=\sum_{k>i}p_k
+ \le\frac{\varepsilon_i}{n_i+1}\sum_{m\ge1}2^{-m}
+ =\frac{\varepsilon_i}{n_i+1}.
+\end{equation}
+The law $\nu_i$ is obtained from $\mu$ by moving all this mass to $a$. Hence $\TV(\mu,\nu_i)=t_i$, and Lemma
+\ref{lem:couple} gives
+\begin{equation}\label{eq:error}
+ \TV(\mathsf P_{\mu,n_i},\mathsf P_{\nu_i,n_i})
+ \le(1+\beta n_i)t_i\le\varepsilon_i.
+\end{equation}
+Transfer \eqref{eq:chooseprob} to the final process to obtain
+\begin{equation}\label{eq:mainprob}
+ \Pp_\mu\left(
+ \left|\frac{T_{n_j}}{n_jd_j}+1\right|\le\frac1{j+1}
+ \right)\ge1-2\varepsilon_j.
+\end{equation}
+The complements are summable: $\sum_{j\ge1}2\varepsilon_j=1/4$. The first Borel--Cantelli lemma, which needs no
+independence, proves \eqref{eq:det-subseq}. On the same eventual events,
+\[
+ T_{n_j}\le-\frac{j}{j+1}n_jd_j
+ \le-\frac12n_jd_j\le-jr_{n_j}.
+\]
+This proves \eqref{eq:slow}.
+
+It remains to justify the assertion about arbitrary normalizations. Suppose that $T_n/A_n\Rightarrow L$ for
+deterministic $A_n>0$ and a probability law $L$ on $\mathbb R$. Put $c_j=n_jd_j>0$ and $h_j=c_j/A_{n_j}$. By
+\eqref{eq:det-subseq}, $T_{n_j}/c_j\to-1$ in probability. If $(h_j)$ is unbounded, a subsequence tends to infinity and
+$T_{n_j}/A_{n_j}\to-\infty$ in probability on that subsequence, contradicting tightness. Thus $(h_j)$ is bounded.
+Select a further subsequence with $h_j\to h\in[0,\infty)$. On it $T_{n_j}/A_{n_j}\to-h$ in probability. Uniqueness
+of weak limits forces $L=\delta_{-h}$. Every proper full-sequence weak limit is therefore degenerate.
+\end{proof}
+
+\section{Exact small cases and computational checks}\label{sec:checks}
+The script \texttt{explore.py} in the accompanying repository contains two independent finite-state calculations:
+enumeration of complete histories by innovation and parent choices, and a dynamic program on type counts that retains
+the initial type. Both use rational arithmetic. If $C=(C_1,\ldots,C_k)$ is the count vector, the latter uses
+\begin{equation}\label{eq:dp}
+ \Pp(C\mapsto C+e_i)
+ =\beta w_i+q\frac{x_iC_i}{\sum_\ell x_\ell C_\ell}.
+\end{equation}
+Retaining the initial type ensures that the reported sum excludes $X_0$. The two distributions agree in 36 parameter
+and horizon cases. In those cases the exact total variation agrees with the first expression in \eqref{eq:TV},
+including $n=0$ and the boundary values $\beta=0,1$ for that coupling calculation only. These boundary values are
+excluded from the main theorem. There are also 18 exact cases at innovation-law distance zero or one, and 20 cases for
+overlapping laws testing the general coupling inequality without the special equality hypothesis. Nine singleton
+checks place $B$ just below one, at one, and above one; only the first regime is covered by Lemma \ref{lem:gap}.
+
+For $\nu=(1-p)\delta_a+p\delta_b$ with $0<p<1$ and $0<a<b$, write
+\[
+ H=a(1-\beta p)+b(q+\beta p).
+\]
+The root is explicitly
+\begin{equation}\label{eq:two}
+ \lambda(\nu)=\frac{H+\sqrt{H^2-4qab}}2.
+\end{equation}
+Indeed the mean operator on functions is $Af(x)=qxf(x)+\beta x\nu(f)$. Its two-dimensional matrix has trace $H$ and
+determinant $qab$, and its principal eigenvalue is the root in \eqref{eq:finite-root}. If $p=0$ or $p=1$, one must
+remove the absent type before using a principal-eigenvalue argument; the limits are respectively $a$ and $b$. The
+script checks these support-reduction cases.
+
+For the first prefix in \eqref{eq:p} with $\beta=1/2$,
+\begin{equation}\label{eq:first}
+ a=1/4,\quad b_1=1/2,\quad p_1=1/12,\quad
+ \lambda_1=\frac{49+\sqrt{97}}{192}=0.306504467717688\ldots,
+ \quad\delta_1=1/12.
+\end{equation}
+An integer dynamic program with probabilities rounded downward to multiples of $2^{-128}$ certifies, at $n=576$,
+\[
+ \Pp_{\nu_1}\left(\left|n^{-1}\sum_{i=1}^nX_i-\lambda_1\right|
+          \le(1/2-\lambda_1)/2\right)\ge15/16.
+\]
+A rational enclosure of $\sqrt{97}$ makes the event comparisons exact. The total rounding deficit is at most
+$(2+2n(n+3))2^{-128}$. Also $n\delta_1=48=2\sqrt n$. Thus $576$ is a certified possible first time for the
+construction with the illustrative prescribed rate $r_n=\sqrt n$. The later times and the infinite law are not
+instantiated numerically.
+
+The script further verifies the comparison step in Lemma \ref{lem:gap} in 245 rational three-type cases, solves
+their roots to high precision, and cross-checks them against an independent matrix eigenvalue calculation; the
+largest discrepancy is below $10^{-15}$. It checks 48 two-type formula cases, 250 rational instances of the identities
+\eqref{eq:lyap} and \eqref{eq:hess}, and 40 stages of the tail-budget inequalities for each of five $\beta$ values,
+including $10^{-6}$ and $1-10^{-6}$. The budget tests use arbitrary prescribed earlier integers and verify only the
+algebraic budgets; they are not certified convergence times. The singleton equality case in \eqref{eq:gap} is checked
+separately.
+
+For scale, the following table is a floating-point count-distribution computation for the finite law in
+\eqref{eq:first}, not data from the infinite law:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $\Ee[n^{-1}\sum_{i=1}^nX_i]$ & standard deviation &
+$\Pp(|\text{mean}-\lambda_1|\le d_1/4)$\\
+\midrule
+64   &0.28272324&0.02903743&0.73626465\\
+256  &0.28862661&0.02110334&0.97922888\\
+1024 &0.29379998&0.01479240&0.99999419\\
+4096 &0.29783845&0.01004278&1.00000000\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last probability rounds to one; the raw floating-point value differs from one by less than $10^{-14}$. No
+asymptotic conclusion rests on this table. The full outputs and the exact integer certificate are in
+\texttt{checks/results.json}.
+
+\section{Remarks and open questions}\label{sec:remarks}
+\begin{remark}[Uniformity over the horizon]
+One might expect that a tiny mass of high fitnesses, once drawn, is amplified by reinforcement so quickly that the
+comparison with a finite prefix law breaks down at the selected times. Lemma \ref{lem:couple} shows that this cannot
+happen: before the first fresh draw at which the coupling fails, the two histories, including every weighted
+denominator in \eqref{eq:kernel}, are identical. The probability of such a draw is bounded for the whole horizon,
+rather than through a continuity property of equilibrium parameters. This is why the budgets in \eqref{eq:tail} can
+be chosen after each earlier time is fixed.
+\end{remark}
+
+\begin{remark}[Arbitrary normalizations]
+Failure of every power normalization would not by itself exclude other normalizations. The last part of the proof
+uses instead the relative determinism in \eqref{eq:det-subseq} together with tightness for an arbitrary
+deterministic $A_n>0$.
+\end{remark}
+
+\begin{remark}[Two examples]
+The initial draw cannot be left out of the coupling bound: for $t=1/10$, $\beta=1/2$ and $n=1$, the exact error in
+\eqref{eq:TV} is $29/200$, which exceeds $n\beta t=1/20$. Nor does increasing every fitness necessarily increase the
+next size-biased mean: for the histories $(1/100,9/10)$ and $(1/10,9/10)$ the means $\sum x_i^2/\sum x_i$ are
+$8101/9100$ and $41/50$, and the former is larger. The proof above therefore avoids any monotone comparison of this
+kind.
+\end{remark}
+
+The theorem is a counterexample to the unconditional existence of a nondegenerate multiplicatively normalized limit
+with the centering in \eqref{eq:target}. It does not contradict the law of large numbers: $d_j\to0$ by \eqref{eq:d},
+even though $n_jd_j$ can be large. Several questions remain open.
+\begin{enumerate}
+\item Is there a fluctuation theorem for $T_n$ when the upper tail of $\mu$ near one is regularly varying, as in
+\cite[Theorem 2.4]{DMM}?
+\item Can a more accurate deterministic centering $c_n$ in place of $n\lambda^*$ give useful limits for
+$(T_n-c_n)/A_n$ for every admissible law?
+\item What are the fluctuations in the critical case $B(\mu)=1$ and in the noncondensation case?
+\end{enumerate}
+
+\section*{Table of notation}
+\begin{center}
+\begin{tabular}{p{0.22\linewidth}p{0.70\linewidth}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$\beta,\ q$ & Innovation probability and copying probability, $q=1-\beta$\\
+$\mu$ & Innovation law; in Section \ref{sec:proof}, the final infinite law \eqref{eq:mu}\\
+$X_n,\ \mathcal F_n$ & Observations of the process \eqref{eq:kernel} and their natural filtration\\
+$\lambda^*$ & Limiting mean, defined by \eqref{eq:target}; equal to $q$ under \eqref{eq:cond}\\
+$T_n$ & Centered sum in \eqref{eq:target}, excluding $X_0$\\
+$B(\nu)$ & Boundary integral in \eqref{eq:cond}; strict condensation means $B<1$\\
+$\pi$ & Limiting empirical law \eqref{eq:prior}\\
+$\nu,\ w_i,\ x_i$ & A finite innovation law, its weights and atoms (Lemma \ref{lem:finite})\\
+$\lambda(\nu)$ & Limiting mean for a finite law $\nu$, the root of \eqref{eq:finite-root} above its largest pole\\
+$Z_N,\ z^*$ & Type frequencies after $N$ observations and their limit \eqref{eq:freq}\\
+$s(z),\ P_i,\ F_i$ & Mean value, next-type probabilities and mean drift in the proof of Lemma \ref{lem:finite}\\
+$G,\ g_i,\ \Phi$ & Potential, its gradient and its rate of increase \eqref{eq:lyap}\\
+$\mathsf P_{\mu,n}$ & Law of the history $(X_0,\ldots,X_n)$ with innovation law $\mu$\\
+$\TV$ & Total variation distance\\
+$a,\ b_j,\ p_j$ & Base atom, upper atoms $b_j=1-2^{-j}$, and their masses \eqref{eq:p}\\
+$D$ & The constant $q/(1+\beta)$ in \eqref{eq:constants}\\
+$\nu_j$ & Finite prefix law \eqref{eq:prefix}\\
+$\lambda_j,\ d_j,\ \delta_j$ & Limiting mean of $\nu_j$, deficit $q-\lambda_j$, and its lower bound\\
+$\varepsilon_j,\ n_j$ & Error budget and selected deterministic time\\
+$t_i$ & Total mass of the atoms after the $i$th, \eqref{eq:tail}\\
+$r_n$ & A prescribed positive sequence with $r_n/n\to0$\\
+$A_n$ & A deterministic positive normalization\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's
+work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Three AI agents took part. One Codex agent (OpenAI) found the construction, wrote the proofs and the script
+\texttt{explore.py}, and checked the cited literature. A second Codex agent refereed the proofs against the cited
+sources and wrote an independent check of the coupling formula and of the certificate at $n=576$. Claude Opus~5.5
+(Anthropic), in Claude Code, checked the arguments, reran the script, and edited the paper. The work was done on
+1 December 2026. The computations in Section~\ref{sec:checks} are checks, not part of any proof. The author directed
+the work and is responsible for every claim in the paper and for any error.
+
+\section*{Code and data availability}
+The script \texttt{explore.py} and its output \texttt{checks/results.json} are in the repository
+\url{https://github.com/yspennstate/reinforced-sampling-normalization-obstruction/tree/v1.0}. The script needs Python with
+\texttt{numpy} and \texttt{mpmath}; it uses exact rational arithmetic, high-precision roots and an integer certificate.
+Some test cases are drawn by a pseudorandom generator with a fixed seed; the process itself is never simulated. None
+of the computations is used in the proofs.
+
+\small
+\begin{thebibliography}{14}
+\bibitem{Aletti}
+G. Aletti et al., \emph{Open problems in stochastic reinforcement models}, in 2023 MATRIX Annals, Springer, 2025,
+pp.\ 477--498, \href{https://doi.org/10.1007/978-3-031-76738-8_29}{doi:10.1007/978-3-031-76738-8\_29}. Section 4.1,
+Open Problem 9.
+
+\bibitem{Benaim}
+M. Bena\"im, \emph{Dynamics of stochastic approximation algorithms}, in S\'eminaire de Probabilit\'es XXXIII,
+Lecture Notes in Math.\ \textbf{1709}, Springer, Berlin, 1999, pp.\ 1--68.
+
+\bibitem{BDM}
+V. Betz, S. Dereich and P. M\"orters, \emph{The shape of the emerging condensate in effective models of
+condensation}, Ann. Henri Poincar\'e \textbf{19} (2018), 1869--1889,
+\href{https://doi.org/10.1007/s00023-018-0673-7}{doi:10.1007/s00023-018-0673-7}.
+
+\bibitem{BB}
+G. Bianconi and A.-L. Barab\'asi, \emph{Bose--Einstein condensation in complex networks}, Phys. Rev. Lett.\
+\textbf{86} (2001), 5632--5635, \href{https://doi.org/10.1103/PhysRevLett.86.5632}{doi:10.1103/PhysRevLett.86.5632}.
+
+\bibitem{BCDR}
+C. Borgs, J. Chayes, C. Daskalakis and S. Roch, \emph{First to market is not everything: an analysis of
+preferential attachment with fitness}, in Proceedings of the 39th Annual ACM Symposium on Theory of Computing
+(STOC 2007), ACM, 2007, pp.\ 135--144, \href{https://doi.org/10.1145/1250790.1250812}{doi:10.1145/1250790.1250812}.
+
+\bibitem{DMM}
+S. Dereich, C. Mailler and P. M\"orters, \emph{Nonextensive condensation in reinforced branching processes},
+Ann. Appl. Probab.\ \textbf{27} (2017), 2539--2568,
+\href{https://doi.org/10.1214/16-AAP1268}{doi:10.1214/16-AAP1268}.
+
+\bibitem{DM}
+S. Dereich and P. M\"orters, \emph{Emergence of condensation in Kingman's model of selection and mutation}, Acta
+Appl. Math.\ \textbf{127} (2013), 17--26, \href{https://doi.org/10.1007/s10440-012-9790-3}{doi:10.1007/s10440-012-9790-3}.
+
+\bibitem{FJ}
+N. Freeman and J. Jordan, \emph{Extensive condensation in a model of preferential attachment with fitness},
+Electron. J. Probab.\ \textbf{25} (2020), 1--42, \href{https://doi.org/10.1214/20-EJP462}{doi:10.1214/20-EJP462}.
+
+\bibitem{Janson}
+S. Janson, \emph{Functional limit theorems for multitype branching processes and generalized P\'olya urns},
+Stochastic Process. Appl.\ \textbf{110} (2004), 177--245,
+\href{https://doi.org/10.1016/j.spa.2003.12.002}{doi:10.1016/j.spa.2003.12.002}.
+
+\bibitem{JMV}
+S. Janson, C. Mailler and D. Villemonais, \emph{Fluctuations of balanced urns with infinitely many colours},
+Electron. J. Probab.\ \textbf{28} (2023), paper 82, 1--72,
+\href{https://doi.org/10.1214/23-EJP951}{doi:10.1214/23-EJP951}. Theorem numbers refer to the published version.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\bibitem{Pemantle}
+R. Pemantle, \emph{A survey of random processes with reinforcement}, Probab. Surveys \textbf{4} (2007), 1--79,
+\href{https://doi.org/10.1214/07-PS094}{doi:10.1214/07-PS094}.
+\end{thebibliography}
+\end{document}

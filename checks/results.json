@@ -1,0 +1,97 @@
+{
+  "exact_path_and_count_cases": 36,
+  "initial_draw_counterexample": "29/200",
+  "size_bias_nonmonotonicity": [
+    "8101/9100",
+    "41/50"
+  ],
+  "coupling_t_zero_or_one_edge_cases": 18,
+  "general_overlapping_coupling_cases": 20,
+  "root_inequality_cases": 245,
+  "two_type_formula_cases": 48,
+  "max_eigenvalue_crosscheck_error": 8.881784197001252e-16,
+  "B_near_one_equal_one_above_one_cases": 9,
+  "rational_lyapunov_cases": 250,
+  "tail_budget_stress_tests": [
+    {
+      "beta": "1/1000000",
+      "stages": 40,
+      "base_mass_lower_bound": "1/2"
+    },
+    {
+      "beta": "1/100",
+      "stages": 40,
+      "base_mass_lower_bound": "1/2"
+    },
+    {
+      "beta": "1/2",
+      "stages": 40,
+      "base_mass_lower_bound": "1/2"
+    },
+    {
+      "beta": "99/100",
+      "stages": 40,
+      "base_mass_lower_bound": "1/2"
+    },
+    {
+      "beta": "999999/1000000",
+      "stages": 40,
+      "base_mass_lower_bound": "1/2"
+    }
+  ],
+  "finite_prefix_experiment": {
+    "beta": 0.5,
+    "support": [
+      0.25,
+      0.5
+    ],
+    "weights": [
+      0.9166666666666666,
+      0.08333333333333333
+    ],
+    "lambda": 0.306504467717688,
+    "d": 0.19349553228231198,
+    "delta_lower_bound": 0.08333333333333333,
+    "rows": [
+      {
+        "n": 64,
+        "E_sample_mean": 0.2827232380755544,
+        "sd_sample_mean": 0.02903742915752279,
+        "P_abs_error_at_most_d_over_4": 0.7362646482531949
+      },
+      {
+        "n": 256,
+        "E_sample_mean": 0.2886266083803197,
+        "sd_sample_mean": 0.021103339044925912,
+        "P_abs_error_at_most_d_over_4": 0.9792288812009498
+      },
+      {
+        "n": 1024,
+        "E_sample_mean": 0.2937999849297762,
+        "sd_sample_mean": 0.01479240180785367,
+        "P_abs_error_at_most_d_over_4": 0.999994191646768
+      },
+      {
+        "n": 4096,
+        "E_sample_mean": 0.297838450916692,
+        "sd_sample_mean": 0.010042776323022001,
+        "P_abs_error_at_most_d_over_4": 1.0000000000000007
+      }
+    ],
+    "warning": "Floating-point finite-prefix illustration, not a simulation of the infinite counterexample or an asymptotic proof."
+  },
+  "rigorous_first_stage": {
+    "prescribed_rate": "sqrt(n)",
+    "n_1": 576,
+    "p_1": "1/12",
+    "lambda_exact": "(49+sqrt(97))/192",
+    "concentration_event": "abs(sample_mean-lambda_1) <= (1/2-lambda_1)/2",
+    "probability_lower_bound_exact": "170141183460469231430206883869062711769/170141183460469231731687303715884105728",
+    "probability_lower_bound_decimal": "0.99999999999999999822805734793265001402430092237235240943866463624358796647955008",
+    "required_probability": "15/16",
+    "total_probability_rounding_error_upper_bound": "333505/170141183460469231731687303715884105728",
+    "method": "integer floor DP at denominator 2**128; rational square-root enclosure"
+  },
+  "status": "ALL_IMPLEMENTED_CHECKS_PASSED",
+  "elapsed_seconds": 15.191
+}
