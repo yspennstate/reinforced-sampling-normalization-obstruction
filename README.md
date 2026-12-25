@@ -1,5 +1,7 @@
 # A normalization obstruction for size-biased reinforced sampling under strict condensation
 
+Zenodo: [doi:10.5281/zenodo.24728382](https://doi.org/10.5281/zenodo.24728382) (all versions).
+
 Yitzchak Shmalo
 
 Open Problem 9 of Aletti et al. asks for the fluctuations of the sum of the observations in a reinforced sampling
