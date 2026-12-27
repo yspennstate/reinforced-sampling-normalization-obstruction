@@ -1,5 +1,7 @@
 # A normalization obstruction for size-biased reinforced sampling under strict condensation
 
+[Paper (PDF)](paper/main.pdf)
+
 Zenodo: [doi:10.5281/zenodo.24728382](https://doi.org/10.5281/zenodo.24728382) (all versions).
 
 Yitzchak Shmalo
